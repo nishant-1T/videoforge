@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm create:*)",
+      "Bash(node --version:*)",
+      "Bash(npm --version:*)",
+      "Bash(npm install:*)",
+      "Bash(pnpm --version:*)",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm dlx:*)",
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Bash(pnpm tsc:*)",
+      "Bash(/Users/refitglobal/Desktop/Re/videoforge-ai/src/server/trpc/routers/billing.ts:*)",
+      "Bash(/Users/refitglobal/Desktop/Re/videoforge-ai/src/app/\\\\\\(dashboard\\\\\\)/dashboard/page.tsx:*)",
+      "Bash(echo:*)",
+      "Bash(pnpm build:*)",
+      "Bash(/Users/refitglobal/Desktop/Re/videoforge-ai/src/lib/queue/queues.ts:*)",
+      "Bash(NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_placeholder123456789 pnpm build:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(lsof:*)",
+      "Bash(kill:*)"
+    ]
+  }
+}

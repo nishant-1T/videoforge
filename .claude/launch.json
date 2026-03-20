@@ -1,0 +1,26 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Next.js Dev Server",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev"],
+      "port": 3000,
+      "cwd": "videoforge-ai"
+    },
+    {
+      "name": "BullMQ Workers",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["workers:dev"],
+      "port": 3001,
+      "cwd": "videoforge-ai"
+    },
+    {
+      "name": "Remotion Studio",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["remotion", "studio"],
+      "port": 3002,
+      "cwd": "videoforge-ai"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[build]
+builder = "nixpacks"
+buildCommand = "pnpm install --frozen-lockfile"
+
+[deploy]
+startCommand = "pnpm workers:start"
+restartPolicyType = "on-failure"
+restartPolicyMaxRetries = 5

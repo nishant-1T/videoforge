@@ -1,7 +1,29 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Allow images from external domains (AI-generated images, user avatars, etc.)
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "**.r2.dev" },
+      { protocol: "https", hostname: "**.s3.amazonaws.com" },
+      { protocol: "https", hostname: "replicate.delivery" },
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "img.clerk.com" },
+    ],
+  },
+
+  // Required for Remotion: transpile remotion packages
+  transpilePackages: ["remotion", "@remotion/player"],
+
+  // Reduce noisy warnings in dev
+  logging: {
+    fetches: { fullUrl: false },
+  },
+
+  experimental: {
+    // Enable server actions
+    serverActions: { allowedOrigins: ["localhost:3000"] },
+  },
 };
 
 export default nextConfig;
