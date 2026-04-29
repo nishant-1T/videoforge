@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
 
   experimental: {
     // Enable server actions
-    serverActions: { allowedOrigins: ["localhost:3000"] },
+    serverActions: { allowedOrigins: ["localhost:8010"] },
   },
 };
 

@@ -5,22 +5,19 @@
       "name": "Next.js Dev Server",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["dev"],
-      "port": 3000,
-      "cwd": "videoforge-ai"
+      "port": 8010
     },
     {
       "name": "BullMQ Workers",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["workers:dev"],
-      "port": 3001,
-      "cwd": "videoforge-ai"
+      "port": 3010
     },
     {
       "name": "Remotion Studio",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["remotion", "studio"],
-      "port": 3002,
-      "cwd": "videoforge-ai"
+      "port": 3002
     }
   ]
 }
