@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { generateVideoScript } from "@/lib/ai/scriptGenerator";
+import { nimChat } from "@/lib/ai/nimClient";
 
 export const aiRouter = createTRPCRouter({
   // Preview script generation before committing credits to render
@@ -24,7 +25,6 @@ export const aiRouter = createTRPCRouter({
         targetDuration: input.targetDuration,
         style: input.style,
       });
-
       return { script };
     }),
 
@@ -40,9 +40,6 @@ export const aiRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ input }) => {
-      const { generateVideoScript } = await import(
-        "@/lib/ai/scriptGenerator"
-      );
       const refined = await generateVideoScript({
         prompt: `Refine this script: ${JSON.stringify(input.currentScript)}\n\nInstructions: ${input.instructions}`,
         platform: input.currentScript.metadata?.targetPlatform ?? "youtube_shorts",
@@ -50,11 +47,10 @@ export const aiRouter = createTRPCRouter({
         targetDuration: 30,
         existingScript: input.currentScript,
       });
-
       return { script: refined };
     }),
 
-  // Generate viral hook suggestions
+  // Generate viral hook suggestions (uses NVIDIA NIM — no Anthropic key needed)
   suggestHooks: protectedProcedure
     .input(
       z.object({
@@ -63,16 +59,9 @@ export const aiRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ input }) => {
-      const Anthropic = (await import("@anthropic-ai/sdk")).default;
-      const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-
-      const response = await client.messages.create({
-        model: "claude-opus-4-5",
-        max_tokens: 500,
-        messages: [
-          {
-            role: "user",
-            content: `Generate ${input.count} viral hook sentences for a short-form video about: "${input.topic}".
+      const text = await nimChat({
+        system: "You are a viral short-form video expert. Return only valid JSON arrays.",
+        user: `Generate ${input.count} viral hook sentences for a short-form video about: "${input.topic}".
 
 Each hook should:
 - Start with a pattern interrupt (question, shocking stat, bold claim, or "How to")
@@ -81,12 +70,8 @@ Each hook should:
 - Be suitable for YouTube Shorts / Instagram Reels
 
 Return ONLY a JSON array of strings. Example: ["Hook 1", "Hook 2"]`,
-          },
-        ],
+        maxTokens: 500,
       });
-
-      const text =
-        response.content[0].type === "text" ? response.content[0].text : "[]";
 
       try {
         const hooks = JSON.parse(text.replace(/```json\n?|\n?```/g, "").trim());

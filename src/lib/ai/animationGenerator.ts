@@ -1,6 +1,4 @@
-import Anthropic from "@anthropic-ai/sdk";
-
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+import { nimChat } from "./nimClient";
 
 export interface SceneAsset {
   sceneIndex: number;
@@ -123,20 +121,11 @@ import { AbsoluteFill, Audio, Img, Sequence, spring, interpolate, useCurrentFram
           ? `\n\nPrevious attempt (fix this code):\n${lastCode}`
           : "";
 
-      const response = await client.messages.create({
-        model: "claude-opus-4-5",
-        max_tokens: 4000,
+      let code = await nimChat({
         system: REMOTION_SYSTEM_PROMPT,
-        messages: [
-          {
-            role: "user",
-            content: prompt + errorContext + prevCodeContext,
-          },
-        ],
+        user: prompt + errorContext + prevCodeContext,
+        maxTokens: 4000,
       });
-
-      let code =
-        response.content[0].type === "text" ? response.content[0].text : "";
 
       // Strip markdown fences
       code = code.replace(/```(?:typescript|tsx|ts|jsx|js)?\n?/g, "").replace(/```$/gm, "").trim();

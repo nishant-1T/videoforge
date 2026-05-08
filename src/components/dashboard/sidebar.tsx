@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { UserButton } from "@clerk/nextjs";
 import { cn } from "@/lib/utils";
 import {
   LayoutDashboard,
@@ -11,15 +10,17 @@ import {
   CreditCard,
   Settings,
   Zap,
+  FlaskConical,
 } from "lucide-react";
 import { api } from "@/lib/trpc/client";
 
 const NAV_ITEMS = [
-  { href: "/dashboard",   label: "Dashboard",  icon: LayoutDashboard },
-  { href: "/create",      label: "Create",     icon: Plus },
-  { href: "/templates",   label: "Templates",  icon: Layers },
-  { href: "/billing",     label: "Billing",    icon: CreditCard },
-  { href: "/settings",    label: "Settings",   icon: Settings },
+  { href: "/dashboard",           label: "Dashboard",  icon: LayoutDashboard },
+  { href: "/create",              label: "Create",     icon: Plus },
+  { href: "/templates",           label: "Templates",  icon: Layers },
+  { href: "/remotion-playground", label: "Playground", icon: FlaskConical },
+  { href: "/billing",             label: "Billing",    icon: CreditCard },
+  { href: "/settings",            label: "Settings",   icon: Settings },
 ];
 
 export function DashboardSidebar() {
@@ -84,8 +85,10 @@ export function DashboardSidebar() {
 
       {/* User */}
       <div className="h-16 flex items-center gap-3 px-5 border-t border-border">
-        <UserButton afterSignOutUrl="/" />
-        <div className="text-sm text-muted-foreground truncate">My Account</div>
+        <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-xs font-bold text-primary">
+          D
+        </div>
+        <div className="text-sm text-muted-foreground truncate">Dev User</div>
       </div>
     </aside>
   );

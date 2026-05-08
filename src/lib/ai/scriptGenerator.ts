@@ -1,7 +1,5 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
-
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+import { nimChat } from "./nimClient";
 
 const SceneSchema = z.object({
   narration: z.string(),
@@ -101,15 +99,12 @@ Return this JSON structure:
 
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const response = await client.messages.create({
-        model: "claude-opus-4-5",
-        max_tokens: 2000,
+      const text = await nimChat({
         system: SYSTEM_PROMPT,
-        messages: [{ role: "user", content: userMessage }],
+        user: userMessage,
+        maxTokens: 2000,
       });
 
-      const text =
-        response.content[0].type === "text" ? response.content[0].text : "";
       const cleaned = text.replace(/```json\n?|\n?```/g, "").trim();
       const parsed = JSON.parse(cleaned);
       const validated = ScriptSchema.parse(parsed);

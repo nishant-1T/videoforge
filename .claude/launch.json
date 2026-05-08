@@ -16,7 +16,7 @@
     {
       "name": "Remotion Studio",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["remotion", "studio"],
+      "runtimeArgs": ["remotion", "studio", "remotion/Root.tsx"],
       "port": 3002
     }
   ]

@@ -1,5 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
+import { PlaygroundComposition } from "./compositions/PlaygroundComposition";
 import { FacelessYT }  from "./compositions/FacelessYT";
 import { QuoteVideo }  from "./compositions/QuoteVideo";
 import { Listicle }    from "./compositions/Listicle";
@@ -56,6 +57,7 @@ function getDurationInFrames(props: BaseCompositionProps, fps = 30) {
 type AnyCompositionType = React.ComponentType<any>;
 
 const COMPOSITIONS: { id: string; component: AnyCompositionType }[] = [
+  { id: "PlaygroundComposition", component: PlaygroundComposition },
   { id: "FacelessYT",  component: FacelessYT },
   { id: "QuoteVideo",  component: QuoteVideo },
   { id: "Listicle",    component: Listicle },

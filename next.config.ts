@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Keep Remotion renderer/bundler packages in Node.js (not bundled by webpack)
+  serverExternalPackages: [
+    "@remotion/renderer",
+    "@remotion/bundler",
+    "@remotion/compositor-darwin-arm64",
+    "@remotion/compositor-linux-x64-gnu",
+    "@remotion/compositor-win32-x64-msvc",
+  ],
+
   // Allow images from external domains (AI-generated images, user avatars, etc.)
   images: {
     remotePatterns: [
